@@ -1,0 +1,44 @@
+# 模型配置文件
+# 用于统一管理模型相关的超参数和设置
+
+# 基础模型设置
+model:
+  name: "distilbert-base-uncased"
+  type: "transformer"
+  cache_dir: "./models/cache"  # 模型缓存目录
+
+# 模型架构参数（DistilBERT-base）
+architecture:
+  hidden_size: 768
+  num_hidden_layers: 6
+  num_attention_heads: 12
+  intermediate_size: 3072
+  max_position_embeddings: 512
+  vocab_size: 30522
+
+# 分词器设置
+tokenizer:
+  do_lower_case: true  # uncased 模型
+  max_length: 512
+  padding: "max_length"  # 或 "longest" 或 true
+  truncation: true
+  return_tensors: "pt"
+
+# 训练相关配置（第二阶段使用）
+training:
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 3
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  
+# 设备配置
+device:
+  cuda: true  # 如果有 GPU 则使用
+  gpu_id: 0
+
+# 日志和保存
+output:
+  dir: "./models/output"
+  save_steps: 500
+  logging_steps: 50
